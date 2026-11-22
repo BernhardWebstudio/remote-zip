@@ -156,13 +156,13 @@ var D = (e) => e < 256 ? C[e] : C[256 + (e >>> 7)], O = (e, t) => {
 }, ee = (e, t) => {
 	let n = t.dyn_tree, r = t.max_code, i = t.stat_desc.static_tree, a = t.stat_desc.has_stree, o = t.stat_desc.extra_bits, s = t.stat_desc.extra_base, c = t.stat_desc.max_length, l, f, p, m, h, g, _ = 0;
 	for (m = 0; m <= d; m++) e.bl_count[m] = 0;
-	for (n[e.heap[e.heap_max] * 2 + 1] = 0, l = e.heap_max + 1; l < u; l++) f = e.heap[l], m = n[n[f * 2 + 1] * 2 + 1] + 1, m > c && (m = c, _++), n[f * 2 + 1] = m, !(f > r) && (e.bl_count[m]++, h = 0, f >= s && (h = o[f - s]), g = n[f * 2], e.opt_len += g * (m + h), a && (e.static_len += g * (i[f * 2 + 1] + h)));
+	for (n[e.heap[e.heap_max] * 2 + 1] = 0, l = e.heap_max + 1; l < u; l++) f = e.heap[l], m = n[n[f * 2 + 1] * 2 + 1] + 1, m > c && (m = c, _++), n[f * 2 + 1] = m, f > r || (e.bl_count[m]++, h = 0, f >= s && (h = o[f - s]), g = n[f * 2], e.opt_len += g * (m + h), a && (e.static_len += g * (i[f * 2 + 1] + h)));
 	if (_ !== 0) {
 		do {
 			for (m = c - 1; e.bl_count[m] === 0;) m--;
 			e.bl_count[m]--, e.bl_count[m + 1] += 2, e.bl_count[c]--, _ -= 2;
 		} while (_ > 0);
-		for (m = c; m !== 0; m--) for (f = e.bl_count[m]; f !== 0;) p = e.heap[--l], !(p > r) && (n[p * 2 + 1] !== m && (e.opt_len += (m - n[p * 2 + 1]) * n[p * 2], n[p * 2 + 1] = m), f--);
+		for (m = c; m !== 0; m--) for (f = e.bl_count[m]; f !== 0;) p = e.heap[--l], p > r || (n[p * 2 + 1] !== m && (e.opt_len += (m - n[p * 2 + 1]) * n[p * 2], n[p * 2 + 1] = m), f--);
 	}
 }, te = (e, t, n) => {
 	let r = Array(16), i = 0, a, o;
@@ -204,7 +204,7 @@ var D = (e) => e < 256 ? C[e] : C[256 + (e >>> 7)], O = (e, t) => {
 	e.heap[--e.heap_max] = e.heap[1], ee(e, t), te(n, c, e.bl_count);
 }, ce = (e, t, n) => {
 	let r, i = -1, a, o = t[1], s = 0, c = 7, l = 4;
-	for (o === 0 && (c = 138, l = 3), t[(n + 1) * 2 + 1] = 65535, r = 0; r <= n; r++) a = o, o = t[(r + 1) * 2 + 1], !(++s < c && a === o) && (s < l ? e.bl_tree[a * 2] += s : a === 0 ? s <= 10 ? e.bl_tree[34]++ : e.bl_tree[36]++ : (a !== i && e.bl_tree[a * 2]++, e.bl_tree[32]++), s = 0, i = a, o === 0 ? (c = 138, l = 3) : a === o ? (c = 6, l = 3) : (c = 7, l = 4));
+	for (o === 0 && (c = 138, l = 3), t[(n + 1) * 2 + 1] = 65535, r = 0; r <= n; r++) a = o, o = t[(r + 1) * 2 + 1], ++s < c && a === o || (s < l ? e.bl_tree[a * 2] += s : a === 0 ? s <= 10 ? e.bl_tree[34]++ : e.bl_tree[36]++ : (a !== i && e.bl_tree[a * 2]++, e.bl_tree[32]++), s = 0, i = a, o === 0 ? (c = 138, l = 3) : a === o ? (c = 6, l = 3) : (c = 7, l = 4));
 }, le = (e, t, n) => {
 	let r, i = -1, a, o = t[1], s = 0, c = 7, l = 4;
 	for (o === 0 && (c = 138, l = 3), r = 0; r <= n; r++) if (a = o, o = t[(r + 1) * 2 + 1], !(++s < c && a === o)) {
