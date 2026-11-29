@@ -223,13 +223,13 @@ var D = (e) => e < 256 ? C[e] : C[256 + (e >>> 7)], O = (e, t) => {
 	for (k(e, t - 257, 5), k(e, n - 1, 5), k(e, r - 4, 4), i = 0; i < r; i++) k(e, e.bl_tree[y[i] * 2 + 1], 3);
 	le(e, e.dyn_ltree, t - 1), le(e, e.dyn_dtree, n - 1);
 }, fe = (e) => {
-	let r = 4093624447, i = 0;
+	let r = 0xf3ffc07f, i = 0;
 	for (; i <= 31; i++, r >>>= 1) if (r & 1 && e.dyn_ltree[i * 2] !== 0) return t;
 	if (e.dyn_ltree[18] !== 0 || e.dyn_ltree[20] !== 0 || e.dyn_ltree[26] !== 0) return n;
 	for (i = 32; i < o; i++) if (e.dyn_ltree[i * 2] !== 0) return n;
 	return t;
 }, pe = (e, t, n, r) => {
-	k(e, 0 + +!!r, 3), re(e), O(e, n), O(e, ~n), n && e.pending_buf.set(e.window.subarray(t, t + n), e.pending), e.pending += n;
+	k(e, +!!r, 3), re(e), O(e, n), O(e, ~n), n && e.pending_buf.set(e.window.subarray(t, t + n), e.pending), e.pending += n;
 }, me = (t, n, i, a) => {
 	let o, s, c = 0;
 	t.level > 0 ? (t.strm.data_type === r && (t.strm.data_type = fe(t)), se(t, t.l_desc), se(t, t.d_desc), c = ue(t), o = t.opt_len + 3 + 7 >>> 3, s = t.static_len + 3 + 7 >>> 3, (s <= o || t.strategy === e) && (o = s)) : o = s = i + 5, i + 4 <= o && n !== -1 ? pe(t, n, i, a) : t.strategy === e || s === o ? (k(t, 2 + +!!a, 3), oe(t, x, S)) : (k(t, 4 + +!!a, 3), de(t, t.l_desc.max_code + 1, t.d_desc.max_code + 1, c + 1), oe(t, t.dyn_ltree, t.dyn_dtree)), ne(t), a && re(t);
@@ -247,7 +247,7 @@ var D = (e) => e < 256 ? C[e] : C[256 + (e >>> 7)], O = (e, t) => {
 	let e = /* @__PURE__ */ new Uint32Array(2048), t;
 	for (let n = 0; n < 256; n++) {
 		t = n;
-		for (let e = 0; e < 8; e++) t = t & 1 ? 3988292384 ^ t >>> 1 : t >>> 1;
+		for (let e = 0; e < 8; e++) t = t & 1 ? 0xedb88320 ^ t >>> 1 : t >>> 1;
 		e[n] = t;
 	}
 	for (let n = 0; n < 256; n++) {
@@ -375,83 +375,80 @@ var H = 16209, ke = 16191;
 function Ae(e, t) {
 	let n, r, i, a, o, s, c, l, u, d, f, p, m, h, g, _, v, y, b, x, S, C, w, T, E = e.state;
 	n = e.next_in, w = e.input, r = n + (e.avail_in - 5), i = e.next_out, T = e.output, a = i - (t - e.avail_out), o = i + (e.avail_out - 257), s = E.dmax, c = E.wsize, l = E.whave, u = E.wnext, d = E.window, f = E.hold, p = E.bits, m = E.lencode, h = E.distcode, g = (1 << E.lenbits) - 1, _ = (1 << E.distbits) - 1;
-	top: do {
-		p < 15 && (f += w[n++] << p, p += 8, f += w[n++] << p, p += 8), v = m[f & g];
-		dolen: for (;;) {
+	e: do
+		for (p < 15 && (f += w[n++] << p, p += 8, f += w[n++] << p, p += 8), v = m[f & g];;) {
 			if (y = v >>> 24, f >>>= y, p -= y, y = v >>> 16 & 255, y === 0) T[i++] = v & 65535;
-			else if (y & 16) {
-				b = v & 65535, y &= 15, y && (p < y && (f += w[n++] << p, p += 8), b += f & (1 << y) - 1, f >>>= y, p -= y), p < 15 && (f += w[n++] << p, p += 8, f += w[n++] << p, p += 8), v = h[f & _];
-				dodist: for (;;) {
-					if (y = v >>> 24, f >>>= y, p -= y, y = v >>> 16 & 255, y & 16) {
-						if (x = v & 65535, y &= 15, p < y && (f += w[n++] << p, p += 8, p < y && (f += w[n++] << p, p += 8)), x += f & (1 << y) - 1, x > s) {
+			else if (y & 16) for (b = v & 65535, y &= 15, y && (p < y && (f += w[n++] << p, p += 8), b += f & (1 << y) - 1, f >>>= y, p -= y), p < 15 && (f += w[n++] << p, p += 8, f += w[n++] << p, p += 8), v = h[f & _];;) {
+				if (y = v >>> 24, f >>>= y, p -= y, y = v >>> 16 & 255, y & 16) {
+					if (x = v & 65535, y &= 15, p < y && (f += w[n++] << p, p += 8, p < y && (f += w[n++] << p, p += 8)), x += f & (1 << y) - 1, x > s) {
+						e.msg = "invalid distance too far back", E.mode = H;
+						break e;
+					}
+					if (f >>>= y, p -= y, y = i - a, x > y) {
+						if (y = x - y, y > l && E.sane) {
 							e.msg = "invalid distance too far back", E.mode = H;
-							break top;
+							break e;
 						}
-						if (f >>>= y, p -= y, y = i - a, x > y) {
-							if (y = x - y, y > l && E.sane) {
-								e.msg = "invalid distance too far back", E.mode = H;
-								break top;
-							}
-							if (S = 0, C = d, u === 0) {
-								if (S += c - y, y < b) {
-									b -= y;
-									do
-										T[i++] = d[S++];
-									while (--y);
-									S = i - x, C = T;
-								}
-							} else if (u < y) {
-								if (S += c + u - y, y -= u, y < b) {
-									b -= y;
-									do
-										T[i++] = d[S++];
-									while (--y);
-									if (S = 0, u < b) {
-										y = u, b -= y;
-										do
-											T[i++] = d[S++];
-										while (--y);
-										S = i - x, C = T;
-									}
-								}
-							} else if (S += u - y, y < b) {
+						if (S = 0, C = d, u === 0) {
+							if (S += c - y, y < b) {
 								b -= y;
 								do
 									T[i++] = d[S++];
 								while (--y);
 								S = i - x, C = T;
 							}
-							for (; b > 2;) T[i++] = C[S++], T[i++] = C[S++], T[i++] = C[S++], b -= 3;
-							b && (T[i++] = C[S++], b > 1 && (T[i++] = C[S++]));
-						} else {
-							S = i - x;
+						} else if (u < y) {
+							if (S += c + u - y, y -= u, y < b) {
+								b -= y;
+								do
+									T[i++] = d[S++];
+								while (--y);
+								if (S = 0, u < b) {
+									y = u, b -= y;
+									do
+										T[i++] = d[S++];
+									while (--y);
+									S = i - x, C = T;
+								}
+							}
+						} else if (S += u - y, y < b) {
+							b -= y;
 							do
-								T[i++] = T[S++], T[i++] = T[S++], T[i++] = T[S++], b -= 3;
-							while (b > 2);
-							b && (T[i++] = T[S++], b > 1 && (T[i++] = T[S++]));
+								T[i++] = d[S++];
+							while (--y);
+							S = i - x, C = T;
 						}
-					} else if (y & 64) {
-						e.msg = "invalid distance code", E.mode = H;
-						break top;
+						for (; b > 2;) T[i++] = C[S++], T[i++] = C[S++], T[i++] = C[S++], b -= 3;
+						b && (T[i++] = C[S++], b > 1 && (T[i++] = C[S++]));
 					} else {
-						v = h[(v & 65535) + (f & (1 << y) - 1)];
-						continue dodist;
+						S = i - x;
+						do
+							T[i++] = T[S++], T[i++] = T[S++], T[i++] = T[S++], b -= 3;
+						while (b > 2);
+						b && (T[i++] = T[S++], b > 1 && (T[i++] = T[S++]));
 					}
-					break;
+				} else if (y & 64) {
+					e.msg = "invalid distance code", E.mode = H;
+					break e;
+				} else {
+					v = h[(v & 65535) + (f & (1 << y) - 1)];
+					continue;
 				}
-			} else if (!(y & 64)) {
+				break;
+			}
+			else if (!(y & 64)) {
 				v = m[(v & 65535) + (f & (1 << y) - 1)];
-				continue dolen;
+				continue;
 			} else if (y & 32) {
 				E.mode = ke;
-				break top;
+				break e;
 			} else {
 				e.msg = "invalid literal/length code", E.mode = H;
-				break top;
+				break e;
 			}
 			break;
 		}
-	} while (n < r && i < o);
+	while (n < r && i < o);
 	b = p >> 3, n -= b, p -= b << 3, f &= (1 << p) - 1, e.next_in = n, e.next_out = i, e.avail_in = n < r ? 5 + (r - n) : 5 - (n - r), e.avail_out = i < o ? 257 + (o - i) : 257 - (i - o), E.hold = f, E.bits = p;
 }
 var U = 15, je = 852, Me = 592, Ne = 0, Pe = 1, Fe = 2, Ie = new Uint16Array([
@@ -679,14 +676,14 @@ var U = 15, je = 852, Me = 592, Ne = 0, Pe = 1, Fe = 2, Ie = new Uint16Array([
 	]);
 	if (Q(e) || !e.output || !e.input && e.avail_in !== 0) return -2;
 	n = e.state, n.mode === q && (n.mode = Qe), o = e.next_out, i = e.output, c = e.avail_out, a = e.next_in, r = e.input, s = e.avail_in, l = n.hold, u = n.bits, d = s, f = c, w = 0;
-	inf_leave: for (;;) switch (n.mode) {
+	e: for (;;) switch (n.mode) {
 		case G:
 			if (n.wrap === 0) {
 				n.mode = Qe;
 				break;
 			}
 			for (; u < 16;) {
-				if (s === 0) break inf_leave;
+				if (s === 0) break e;
 				s--, l += r[a++] << u, u += 8;
 			}
 			if (n.wrap & 2 && l === 35615) {
@@ -709,7 +706,7 @@ var U = 15, je = 852, Me = 592, Ne = 0, Pe = 1, Fe = 2, Ie = new Uint16Array([
 			break;
 		case Ue:
 			for (; u < 16;) {
-				if (s === 0) break inf_leave;
+				if (s === 0) break e;
 				s--, l += r[a++] << u, u += 8;
 			}
 			if (n.flags = l, (n.flags & 255) != 8) {
@@ -723,52 +720,52 @@ var U = 15, je = 852, Me = 592, Ne = 0, Pe = 1, Fe = 2, Ie = new Uint16Array([
 			n.head && (n.head.text = l >> 8 & 1), n.flags & 512 && n.wrap & 4 && (T[0] = l & 255, T[1] = l >>> 8 & 255, n.check = P(n.check, T, 2, 0)), l = 0, u = 0, n.mode = We;
 		case We:
 			for (; u < 32;) {
-				if (s === 0) break inf_leave;
+				if (s === 0) break e;
 				s--, l += r[a++] << u, u += 8;
 			}
 			n.head && (n.head.time = l >>> 0), n.flags & 512 && n.wrap & 4 && (T[0] = l & 255, T[1] = l >>> 8 & 255, T[2] = l >>> 16 & 255, T[3] = l >>> 24 & 255, n.check = P(n.check, T, 4, 0)), l = 0, u = 0, n.mode = Ge;
 		case Ge:
 			for (; u < 16;) {
-				if (s === 0) break inf_leave;
+				if (s === 0) break e;
 				s--, l += r[a++] << u, u += 8;
 			}
 			n.head && (n.head.xflags = l & 255, n.head.os = l >> 8), n.flags & 512 && n.wrap & 4 && (T[0] = l & 255, T[1] = l >>> 8 & 255, n.check = P(n.check, T, 2, 0)), l = 0, u = 0, n.mode = Ke;
 		case Ke:
 			if (n.flags & 1024) {
 				for (; u < 16;) {
-					if (s === 0) break inf_leave;
+					if (s === 0) break e;
 					s--, l += r[a++] << u, u += 8;
 				}
 				n.length = l, n.head && (n.head.extra_len = l), n.flags & 512 && n.wrap & 4 && (T[0] = l & 255, T[1] = l >>> 8 & 255, n.check = P(n.check, T, 2, 0)), l = 0, u = 0;
 			} else n.head && (n.head.extra = null);
 			n.mode = qe;
 		case qe:
-			if (n.flags & 1024 && (p = n.length, p > s && (p = s), p && (n.head && (C = n.head.extra_len - n.length, n.head.extra || (n.head.extra = new Uint8Array(n.head.extra_len)), n.head.extra.set(r.subarray(a, a + p), C)), n.flags & 512 && n.wrap & 4 && (n.check = P(n.check, r, p, a)), s -= p, a += p, n.length -= p), n.length)) break inf_leave;
+			if (n.flags & 1024 && (p = n.length, p > s && (p = s), p && (n.head && (C = n.head.extra_len - n.length, n.head.extra || (n.head.extra = new Uint8Array(n.head.extra_len)), n.head.extra.set(r.subarray(a, a + p), C)), n.flags & 512 && n.wrap & 4 && (n.check = P(n.check, r, p, a)), s -= p, a += p, n.length -= p), n.length)) break e;
 			n.length = 0, n.mode = Je;
 		case Je:
 			if (n.flags & 2048) {
-				if (s === 0) break inf_leave;
+				if (s === 0) break e;
 				p = 0;
 				do
 					C = r[a + p++], n.head && C && n.length < 65536 && (n.head.name += String.fromCharCode(C), n.length++);
 				while (C && p < s);
-				if (n.flags & 512 && n.wrap & 4 && (n.check = P(n.check, r, p, a)), s -= p, a += p, C) break inf_leave;
+				if (n.flags & 512 && n.wrap & 4 && (n.check = P(n.check, r, p, a)), s -= p, a += p, C) break e;
 			} else n.head && (n.head.name = null);
 			n.length = 0, n.mode = Ye;
 		case Ye:
 			if (n.flags & 4096) {
-				if (s === 0) break inf_leave;
+				if (s === 0) break e;
 				p = 0;
 				do
 					C = r[a + p++], n.head && C && n.length < 65536 && (n.head.comment += String.fromCharCode(C), n.length++);
 				while (C && p < s);
-				if (n.flags & 512 && n.wrap & 4 && (n.check = P(n.check, r, p, a)), s -= p, a += p, C) break inf_leave;
+				if (n.flags & 512 && n.wrap & 4 && (n.check = P(n.check, r, p, a)), s -= p, a += p, C) break e;
 			} else n.head && (n.head.comment = null);
 			n.mode = Xe;
 		case Xe:
 			if (n.flags & 512) {
 				for (; u < 16;) {
-					if (s === 0) break inf_leave;
+					if (s === 0) break e;
 					s--, l += r[a++] << u, u += 8;
 				}
 				if (n.wrap & 4 && l !== (n.check & 65535)) {
@@ -781,21 +778,21 @@ var U = 15, je = 852, Me = 592, Ne = 0, Pe = 1, Fe = 2, Ie = new Uint16Array([
 			break;
 		case Ze:
 			for (; u < 32;) {
-				if (s === 0) break inf_leave;
+				if (s === 0) break e;
 				s--, l += r[a++] << u, u += 8;
 			}
 			e.adler = n.check = gt(l), l = 0, u = 0, n.mode = K;
 		case K:
 			if (n.havedict === 0) return e.next_out = o, e.avail_out = c, e.next_in = a, e.avail_in = s, n.hold = l, n.bits = u, 2;
 			e.adler = n.check = 1, n.mode = q;
-		case q: if (t === 5 || t === 6) break inf_leave;
+		case q: if (t === 5 || t === 6) break e;
 		case Qe:
 			if (n.last) {
 				l >>>= u & 7, u -= u & 7, n.mode = lt;
 				break;
 			}
 			for (; u < 3;) {
-				if (s === 0) break inf_leave;
+				if (s === 0) break e;
 				s--, l += r[a++] << u, u += 8;
 			}
 			switch (n.last = l & 1, l >>>= 1, --u, l & 3) {
@@ -805,7 +802,7 @@ var U = 15, je = 852, Me = 592, Ne = 0, Pe = 1, Fe = 2, Ie = new Uint16Array([
 				case 1:
 					if (Tt(n), n.mode = Y, t === 6) {
 						l >>>= 2, u -= 2;
-						break inf_leave;
+						break e;
 					}
 					break;
 				case 2:
@@ -817,18 +814,18 @@ var U = 15, je = 852, Me = 592, Ne = 0, Pe = 1, Fe = 2, Ie = new Uint16Array([
 			break;
 		case $e:
 			for (l >>>= u & 7, u -= u & 7; u < 32;) {
-				if (s === 0) break inf_leave;
+				if (s === 0) break e;
 				s--, l += r[a++] << u, u += 8;
 			}
 			if ((l & 65535) != (l >>> 16 ^ 65535)) {
 				e.msg = "invalid stored block lengths", n.mode = Z;
 				break;
 			}
-			if (n.length = l & 65535, l = 0, u = 0, n.mode = J, t === 6) break inf_leave;
+			if (n.length = l & 65535, l = 0, u = 0, n.mode = J, t === 6) break e;
 		case J: n.mode = et;
 		case et:
 			if (p = n.length, p) {
-				if (p > s && (p = s), p > c && (p = c), p === 0) break inf_leave;
+				if (p > s && (p = s), p > c && (p = c), p === 0) break e;
 				i.set(r.subarray(a, a + p), o), s -= p, a += p, c -= p, o += p, n.length -= p;
 				break;
 			}
@@ -836,7 +833,7 @@ var U = 15, je = 852, Me = 592, Ne = 0, Pe = 1, Fe = 2, Ie = new Uint16Array([
 			break;
 		case tt:
 			for (; u < 14;) {
-				if (s === 0) break inf_leave;
+				if (s === 0) break e;
 				s--, l += r[a++] << u, u += 8;
 			}
 			if (n.nlen = (l & 31) + 257, l >>>= 5, u -= 5, n.ndist = (l & 31) + 1, l >>>= 5, u -= 5, n.ncode = (l & 15) + 4, l >>>= 4, u -= 4, n.nlen > 286 || n.ndist > 30) {
@@ -847,7 +844,7 @@ var U = 15, je = 852, Me = 592, Ne = 0, Pe = 1, Fe = 2, Ie = new Uint16Array([
 		case nt:
 			for (; n.have < n.ncode;) {
 				for (; u < 3;) {
-					if (s === 0) break inf_leave;
+					if (s === 0) break e;
 					s--, l += r[a++] << u, u += 8;
 				}
 				n.lens[O[n.have++]] = l & 7, l >>>= 3, u -= 3;
@@ -861,14 +858,14 @@ var U = 15, je = 852, Me = 592, Ne = 0, Pe = 1, Fe = 2, Ie = new Uint16Array([
 		case rt:
 			for (; n.have < n.nlen + n.ndist;) {
 				for (; g = n.lencode[l & (1 << n.lenbits) - 1], _ = g >>> 24, v = g >>> 16 & 255, y = g & 65535, !(_ <= u);) {
-					if (s === 0) break inf_leave;
+					if (s === 0) break e;
 					s--, l += r[a++] << u, u += 8;
 				}
 				if (y < 16) l >>>= _, u -= _, n.lens[n.have++] = y;
 				else {
 					if (y === 16) {
 						for (D = _ + 2; u < D;) {
-							if (s === 0) break inf_leave;
+							if (s === 0) break e;
 							s--, l += r[a++] << u, u += 8;
 						}
 						if (l >>>= _, u -= _, n.have === 0) {
@@ -878,13 +875,13 @@ var U = 15, je = 852, Me = 592, Ne = 0, Pe = 1, Fe = 2, Ie = new Uint16Array([
 						C = n.lens[n.have - 1], p = 3 + (l & 3), l >>>= 2, u -= 2;
 					} else if (y === 17) {
 						for (D = _ + 3; u < D;) {
-							if (s === 0) break inf_leave;
+							if (s === 0) break e;
 							s--, l += r[a++] << u, u += 8;
 						}
 						l >>>= _, u -= _, C = 0, p = 3 + (l & 7), l >>>= 3, u -= 3;
 					} else {
 						for (D = _ + 7; u < D;) {
-							if (s === 0) break inf_leave;
+							if (s === 0) break e;
 							s--, l += r[a++] << u, u += 8;
 						}
 						l >>>= _, u -= _, C = 0, p = 11 + (l & 127), l >>>= 7, u -= 7;
@@ -909,7 +906,7 @@ var U = 15, je = 852, Me = 592, Ne = 0, Pe = 1, Fe = 2, Ie = new Uint16Array([
 				e.msg = "invalid distances set", n.mode = Z;
 				break;
 			}
-			if (n.mode = Y, t === 6) break inf_leave;
+			if (n.mode = Y, t === 6) break e;
 		case Y: n.mode = X;
 		case X:
 			if (s >= 6 && c >= 258) {
@@ -917,12 +914,12 @@ var U = 15, je = 852, Me = 592, Ne = 0, Pe = 1, Fe = 2, Ie = new Uint16Array([
 				break;
 			}
 			for (n.back = 0; g = n.lencode[l & (1 << n.lenbits) - 1], _ = g >>> 24, v = g >>> 16 & 255, y = g & 65535, !(_ <= u);) {
-				if (s === 0) break inf_leave;
+				if (s === 0) break e;
 				s--, l += r[a++] << u, u += 8;
 			}
 			if (v && !(v & 240)) {
 				for (b = _, x = v, S = y; g = n.lencode[S + ((l & (1 << b + x) - 1) >> b)], _ = g >>> 24, v = g >>> 16 & 255, y = g & 65535, !(b + _ <= u);) {
-					if (s === 0) break inf_leave;
+					if (s === 0) break e;
 					s--, l += r[a++] << u, u += 8;
 				}
 				l >>>= b, u -= b, n.back += b;
@@ -943,7 +940,7 @@ var U = 15, je = 852, Me = 592, Ne = 0, Pe = 1, Fe = 2, Ie = new Uint16Array([
 		case it:
 			if (n.extra) {
 				for (D = n.extra; u < D;) {
-					if (s === 0) break inf_leave;
+					if (s === 0) break e;
 					s--, l += r[a++] << u, u += 8;
 				}
 				n.length += l & (1 << n.extra) - 1, l >>>= n.extra, u -= n.extra, n.back += n.extra;
@@ -951,12 +948,12 @@ var U = 15, je = 852, Me = 592, Ne = 0, Pe = 1, Fe = 2, Ie = new Uint16Array([
 			n.was = n.length, n.mode = at;
 		case at:
 			for (; g = n.distcode[l & (1 << n.distbits) - 1], _ = g >>> 24, v = g >>> 16 & 255, y = g & 65535, !(_ <= u);) {
-				if (s === 0) break inf_leave;
+				if (s === 0) break e;
 				s--, l += r[a++] << u, u += 8;
 			}
 			if (!(v & 240)) {
 				for (b = _, x = v, S = y; g = n.distcode[S + ((l & (1 << b + x) - 1) >> b)], _ = g >>> 24, v = g >>> 16 & 255, y = g & 65535, !(b + _ <= u);) {
-					if (s === 0) break inf_leave;
+					if (s === 0) break e;
 					s--, l += r[a++] << u, u += 8;
 				}
 				l >>>= b, u -= b, n.back += b;
@@ -969,7 +966,7 @@ var U = 15, je = 852, Me = 592, Ne = 0, Pe = 1, Fe = 2, Ie = new Uint16Array([
 		case ot:
 			if (n.extra) {
 				for (D = n.extra; u < D;) {
-					if (s === 0) break inf_leave;
+					if (s === 0) break e;
 					s--, l += r[a++] << u, u += 8;
 				}
 				n.offset += l & (1 << n.extra) - 1, l >>>= n.extra, u -= n.extra, n.back += n.extra;
@@ -980,7 +977,7 @@ var U = 15, je = 852, Me = 592, Ne = 0, Pe = 1, Fe = 2, Ie = new Uint16Array([
 			}
 			n.mode = st;
 		case st:
-			if (c === 0) break inf_leave;
+			if (c === 0) break e;
 			if (p = f - c, n.offset > p) {
 				if (p = n.offset - p, p > n.whave && n.sane) {
 					e.msg = "invalid distance too far back", n.mode = Z;
@@ -995,13 +992,13 @@ var U = 15, je = 852, Me = 592, Ne = 0, Pe = 1, Fe = 2, Ie = new Uint16Array([
 			n.length === 0 && (n.mode = X);
 			break;
 		case ct:
-			if (c === 0) break inf_leave;
+			if (c === 0) break e;
 			i[o++] = n.length, c--, n.mode = X;
 			break;
 		case lt:
 			if (n.wrap) {
 				for (; u < 32;) {
-					if (s === 0) break inf_leave;
+					if (s === 0) break e;
 					s--, l |= r[a++] << u, u += 8;
 				}
 				if (f -= c, e.total_out += f, n.total += f, n.wrap & 4 && f && (e.adler = n.check = n.flags ? P(n.check, i, f, o - f) : N(n.check, i, f, o - f)), f = c, n.wrap & 4 && (n.flags ? l : gt(l)) !== n.check) {
@@ -1014,7 +1011,7 @@ var U = 15, je = 852, Me = 592, Ne = 0, Pe = 1, Fe = 2, Ie = new Uint16Array([
 		case ut:
 			if (n.wrap && n.flags) {
 				for (; u < 32;) {
-					if (s === 0) break inf_leave;
+					if (s === 0) break e;
 					s--, l += r[a++] << u, u += 8;
 				}
 				if (n.wrap & 4 && l !== (n.total | 0)) {
@@ -1026,10 +1023,10 @@ var U = 15, je = 852, Me = 592, Ne = 0, Pe = 1, Fe = 2, Ie = new Uint16Array([
 			n.mode = dt;
 		case dt:
 			w = 1;
-			break inf_leave;
+			break e;
 		case Z:
 			w = -3;
-			break inf_leave;
+			break e;
 		case ft: return -4;
 		case pt:
 		default: return -2;
@@ -1134,7 +1131,7 @@ function Lt({ polynomial: e, numTables: t }) {
 	return n;
 }
 var $ = Lt({
-	polynomial: 3988292384,
+	polynomial: 0xedb88320,
 	numTables: 8
 });
 function Rt() {
@@ -1149,7 +1146,7 @@ function zt(e, t) {
 	for (; s >= 8; a += 8, s -= 8) {
 		i ^= r.getUint32(a, !0);
 		let e = r.getUint32(a + 4, !0);
-		i = $[0 + (e >>> 24 & 255)] ^ $[256 + (e >>> 16 & 255)] ^ $[512 + (e >>> 8 & 255)] ^ $[768 + (e >>> 0 & 255)] ^ $[1024 + (i >>> 24 & 255)] ^ $[1280 + (i >>> 16 & 255)] ^ $[1536 + (i >>> 8 & 255)] ^ $[1792 + (i >>> 0 & 255)];
+		i = $[e >>> 24 & 255] ^ $[256 + (e >>> 16 & 255)] ^ $[512 + (e >>> 8 & 255)] ^ $[768 + (e >>> 0 & 255)] ^ $[1024 + (i >>> 24 & 255)] ^ $[1280 + (i >>> 16 & 255)] ^ $[1536 + (i >>> 8 & 255)] ^ $[1792 + (i >>> 0 & 255)];
 	}
 	for (let e = a; e < n; e++) i = $[(i ^ r.getUint8(e)) & 255] ^ i >>> 8;
 	return i;
@@ -1308,23 +1305,23 @@ var Ht = {
 			let e = new DataView(o, u);
 			l = e.getUint32(12, !0), c = e.getUint32(16, !0);
 			let t = e.getUint16(10, !0);
-			if (c === 4294967295 || l === 4294967295 || t === 65535) {
+			if (c === 0xffffffff || l === 0xffffffff || t === 65535) {
 				let e = !1, t = -1;
 				if (u >= 20 && s[u - 20] === 80 && s[u - 19] === 75 && s[u - 18] === 6 && s[u - 17] === 7 && (t = u - 20), t < 0 && (t = this.findLastIndex(s.subarray(0, u), this.magic_eocd64_locator)), t >= 0) {
 					let n = new DataView(o, t), r = Number(n.getBigUint64(8, !0));
 					if (r >= a && r + 56 <= this.zipSize) {
 						let t = new DataView(o, r - a);
-						t.getUint32(0, !0) === 101075792 && (l = Number(t.getBigUint64(40, !0)), c = Number(t.getBigUint64(48, !0)), e = !0);
+						t.getUint32(0, !0) === 0x6064b50 && (l = Number(t.getBigUint64(40, !0)), c = Number(t.getBigUint64(48, !0)), e = !0);
 					} else if (r >= 0 && r + 56 <= this.zipSize) {
 						let t = await this.getRange(r, 56), n = new DataView(t);
-						n.getUint32(0, !0) === 101075792 && (l = Number(n.getBigUint64(40, !0)), c = Number(n.getBigUint64(48, !0)), e = !0);
+						n.getUint32(0, !0) === 0x6064b50 && (l = Number(n.getBigUint64(40, !0)), c = Number(n.getBigUint64(48, !0)), e = !0);
 					}
 				}
 				if (!e) {
 					let e = this.findLastIndex(s, this.magic_eocd64);
 					if (e >= 0 && e + 56 <= s.length) {
 						let t = new DataView(o, e);
-						t.getUint32(0, !0) === 101075792 && (l = Number(t.getBigUint64(40, !0)), c = Number(t.getBigUint64(48, !0)));
+						t.getUint32(0, !0) === 0x6064b50 && (l = Number(t.getBigUint64(40, !0)), c = Number(t.getBigUint64(48, !0)));
 					}
 				}
 			}
@@ -1332,7 +1329,7 @@ var Ht = {
 			let e = this.findLastIndex(s, this.magic_eocd64);
 			if (e >= 0 && e + 56 <= s.length) {
 				let t = new DataView(o, e);
-				t.getUint32(0, !0) === 101075792 && (l = Number(t.getBigUint64(40, !0)), c = Number(t.getBigUint64(48, !0)));
+				t.getUint32(0, !0) === 0x6064b50 && (l = Number(t.getBigUint64(40, !0)), c = Number(t.getBigUint64(48, !0)));
 			}
 		}
 		if (c < 0 || c > this.zipSize || l < 0 || c + l > this.zipSize) throw Error("Cannot find central directory");
@@ -1461,7 +1458,7 @@ var Ht = {
 			if (a > e.length) break;
 			if (r === 1) {
 				let e = t + 4;
-				this.fileSize === 4294967295 && e + 8 <= a && (this.fileSize = Number(n.getBigUint64(e, !0)), e += 8), this.compressSize === 4294967295 && e + 8 <= a && (this.compressSize = Number(n.getBigUint64(e, !0)), e += 8), this.headerOffset === 4294967295 && e + 8 <= a && (this.headerOffset = Number(n.getBigUint64(e, !0)), e += 8);
+				this.fileSize === 0xffffffff && e + 8 <= a && (this.fileSize = Number(n.getBigUint64(e, !0)), e += 8), this.compressSize === 0xffffffff && e + 8 <= a && (this.compressSize = Number(n.getBigUint64(e, !0)), e += 8), this.headerOffset === 0xffffffff && e + 8 <= a && (this.headerOffset = Number(n.getBigUint64(e, !0)), e += 8);
 			}
 			t = a;
 		}
