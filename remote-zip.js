@@ -824,7 +824,7 @@ var U = 15, je = 852, Me = 592, Ne = 0, Pe = 1, Fe = 2, Ie = new Uint16Array([
 			if (n.length = l & 65535, l = 0, u = 0, n.mode = J, t === 6) break e;
 		case J: n.mode = et;
 		case et:
-			if (p = n.length, p) {
+			if (p = n.length) {
 				if (p > s && (p = s), p > c && (p = c), p === 0) break e;
 				i.set(r.subarray(a, a + p), o), s -= p, a += p, c -= p, o += p, n.length -= p;
 				break;
@@ -1037,8 +1037,8 @@ var U = 15, je = 852, Me = 592, Ne = 0, Pe = 1, Fe = 2, Ie = new Uint16Array([
 	let t = e.state;
 	return t.window &&= null, e.state = null, 0;
 }, kt = (e, t) => {
-	let n = t.length, r, i, a;
-	return Q(e) || (r = e.state, r.wrap !== 0 && r.mode !== K) ? -2 : r.mode === K && (i = 1, i = N(i, t, n, 0), i !== r.check) ? -3 : (a = Et(e, t, n, n), a ? (r.mode = ft, -4) : (r.havedict = 1, 0));
+	let n = t.length, r, i;
+	return Q(e) || (r = e.state, r.wrap !== 0 && r.mode !== K) ? -2 : r.mode === K && (i = 1, i = N(i, t, n, 0), i !== r.check) ? -3 : Et(e, t, n, n) ? (r.mode = ft, -4) : (r.havedict = 1, 0);
 }, At = class {
 	constructor() {
 		this.input = null, this.next_in = 0, this.avail_in = 0, this.total_in = 0, this.output = null, this.next_out = 0, this.avail_out = 0, this.total_out = 0, this.msg = "", this.state = null, this.data_type = 2, this.adler = 0;
