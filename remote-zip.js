@@ -14,12 +14,12 @@
 		if (e.ep) return;
 		e.ep = !0;
 		let n = (t = {}, e.integrity && (t.integrity = e.integrity), e.referrerPolicy && (t.referrerPolicy = e.referrerPolicy), t.credentials = e.crossOrigin === "use-credentials" ? "include" : e.crossOrigin === "anonymous" ? "omit" : "same-origin", t);
-		fetch(e.href, n);
+		fetch(e.href, n).catch(() => {});
 	}
 })();
 // node_modules/pako/dist/pako.mjs
-var e = 4, t = 0, n = 1, r = 2;
-function i(e) {
+var i = 4, dt = 0, en = 1, tn = 2;
+function e(e) {
 	let t = e.length;
 	for (; --t >= 0;) e[t] = 0;
 }
@@ -127,30 +127,30 @@ var v = new Uint8Array([
 	1,
 	15
 ]), y = Array(576);
-i(y);
+e(y);
 var b = Array(60);
-i(b);
+e(b);
 var x = Array(512);
-i(x);
+e(x);
 var S = Array(256);
-i(S);
+e(S);
 var C = Array(29);
-i(C);
+e(C);
 var w = Array(s);
-i(w);
+e(w);
 var T = (e) => e < 256 ? x[e] : x[256 + (e >>> 7)], E = (e, t) => {
 	e.pending_buf[e.pending++] = t & 255, e.pending_buf[e.pending++] = t >>> 8 & 255;
 }, D = (e, t, n) => {
 	e.bi_valid > d - n ? (e.bi_buf |= t << e.bi_valid & 65535, E(e, e.bi_buf), e.bi_buf = t >> d - e.bi_valid, e.bi_valid += n - d) : (e.bi_buf |= t << e.bi_valid & 65535, e.bi_valid += n);
 }, O = (e, t, n) => {
 	D(e, n[t * 2], n[t * 2 + 1]);
-}, k = (e, t) => {
+}, ee = (e, t) => {
 	let n = 0;
 	do
 		n |= e & 1, e >>>= 1, n <<= 1;
 	while (--t > 0);
 	return n >>> 1;
-}, A = (e, t) => {
+}, k = (e, t) => {
 	let n = t.dyn_tree, r = t.max_code, i = t.stat_desc.static_tree, a = t.stat_desc.has_stree, o = t.stat_desc.extra_bits, s = t.stat_desc.extra_base, c = t.stat_desc.max_length, d, f, p, m, h, g, _ = 0;
 	for (m = 0; m <= u; m++) e.bl_count[m] = 0;
 	for (n[e.heap[e.heap_max] * 2 + 1] = 0, d = e.heap_max + 1; d < l; d++) f = e.heap[d], (m = n[n[f * 2 + 1] * 2 + 1] + 1) > c && (m = c, _++), n[f * 2 + 1] = m, f > r || (e.bl_count[m]++, h = 0, f >= s && (h = o[f - s]), g = n[f * 2], e.opt_len += g * (m + h), a && (e.static_len += g * (i[f * 2 + 1] + h)));
@@ -161,27 +161,27 @@ var T = (e) => e < 256 ? x[e] : x[256 + (e >>> 7)], E = (e, t) => {
 		} while (_ > 0);
 		for (m = c; m !== 0; m--) for (f = e.bl_count[m]; f !== 0;) (p = e.heap[--d]) > r || (n[p * 2 + 1] !== m && (e.opt_len += (m - n[p * 2 + 1]) * n[p * 2], n[p * 2 + 1] = m), f--);
 	}
-}, j = (e, t, n) => {
+}, A = (e, t, n) => {
 	let r = Array(16), i = 0, a, o;
 	for (a = 1; a <= u; a++) i = i + n[a - 1] << 1, r[a] = i;
 	for (o = 0; o <= t; o++) {
 		let t = e[o * 2 + 1];
-		t !== 0 && (e[o * 2] = k(r[t]++, t));
+		t !== 0 && (e[o * 2] = ee(r[t]++, t));
 	}
-}, ee = (e) => {
+}, te = (e) => {
 	let t = 0;
 	for (; t < o; t++) e.dyn_ltree[t * 2] = 0;
 	for (t = 0; t < s; t++) e.dyn_dtree[t * 2] = 0;
 	for (t = 0; t < c; t++) e.bl_tree[t * 2] = 0;
 	e.dyn_ltree[f * 2] = 1, e.opt_len = e.static_len = 0, e.sym_next = e.matches = 0;
-}, te = (e) => {
+}, ne = (e) => {
 	e.bi_valid > 8 ? E(e, e.bi_buf) : e.bi_valid > 0 && (e.pending_buf[e.pending++] = e.bi_buf), e.bi_buf = 0, e.bi_valid = 0;
-}, ne = (e, t, n, r) => {
+}, re = (e, t, n, r) => {
 	let i = t * 2, a = n * 2;
 	return e[i] < e[a] || e[i] === e[a] && r[t] <= r[n];
-}, re = (e, t, n) => {
+}, j = (e, t, n) => {
 	let r = e.heap[n], i = n << 1;
-	for (; i <= e.heap_len && (i < e.heap_len && ne(t, e.heap[i + 1], e.heap[i], e.depth) && i++, !ne(t, r, e.heap[i], e.depth));) e.heap[n] = e.heap[i], n = i, i <<= 1;
+	for (; i <= e.heap_len && (i < e.heap_len && re(t, e.heap[i + 1], e.heap[i], e.depth) && i++, !re(t, r, e.heap[i], e.depth));) e.heap[n] = e.heap[i], n = i, i <<= 1;
 	e.heap[n] = r;
 }, ie = (e, t, n) => {
 	let r, i, o = 0, s, c;
@@ -193,12 +193,12 @@ var T = (e) => e < 256 ? x[e] : x[256 + (e >>> 7)], E = (e, t) => {
 	let n = t.dyn_tree, r = t.stat_desc.static_tree, i = t.stat_desc.has_stree, a = t.stat_desc.elems, o, s, c = -1, u;
 	for (e.heap_len = 0, e.heap_max = l, o = 0; o < a; o++) n[o * 2] === 0 ? n[o * 2 + 1] = 0 : (e.heap[++e.heap_len] = c = o, e.depth[o] = 0);
 	for (; e.heap_len < 2;) u = e.heap[++e.heap_len] = c < 2 ? ++c : 0, n[u * 2] = 1, e.depth[u] = 0, e.opt_len--, i && (e.static_len -= r[u * 2 + 1]);
-	for (t.max_code = c, o = e.heap_len >> 1; o >= 1; o--) re(e, n, o);
+	for (t.max_code = c, o = e.heap_len >> 1; o >= 1; o--) j(e, n, o);
 	u = a;
 	do
-		o = e.heap[1], e.heap[1] = e.heap[e.heap_len--], re(e, n, 1), s = e.heap[1], e.heap[--e.heap_max] = o, e.heap[--e.heap_max] = s, n[u * 2] = n[o * 2] + n[s * 2], e.depth[u] = (e.depth[o] >= e.depth[s] ? e.depth[o] : e.depth[s]) + 1, n[o * 2 + 1] = n[s * 2 + 1] = u, e.heap[1] = u++, re(e, n, 1);
+		o = e.heap[1], e.heap[1] = e.heap[e.heap_len--], j(e, n, 1), s = e.heap[1], e.heap[--e.heap_max] = o, e.heap[--e.heap_max] = s, n[u * 2] = n[o * 2] + n[s * 2], e.depth[u] = (e.depth[o] >= e.depth[s] ? e.depth[o] : e.depth[s]) + 1, n[o * 2 + 1] = n[s * 2 + 1] = u, e.heap[1] = u++, j(e, n, 1);
 	while (e.heap_len >= 2);
-	e.heap[--e.heap_max] = e.heap[1], A(e, t), j(n, c, e.bl_count);
+	e.heap[--e.heap_max] = e.heap[1], k(e, t), A(n, c, e.bl_count);
 }, oe = (e, t, n) => {
 	let r, i = -1, a, o = t[1], s = 0, c = 7, l = 4;
 	for (o === 0 && (c = 138, l = 3), t[(n + 1) * 2 + 1] = 65535, r = 0; r <= n; r++) a = o, o = t[(r + 1) * 2 + 1], ++s < c && a === o || (s < l ? e.bl_tree[a * 2] += s : a === 0 ? s <= 10 ? e.bl_tree[34]++ : e.bl_tree[36]++ : (a !== i && e.bl_tree[a * 2]++, e.bl_tree[32]++), s = 0, i = a, o === 0 ? (c = 138, l = 3) : a === o ? (c = 6, l = 3) : (c = 7, l = 4));
@@ -220,16 +220,16 @@ var T = (e) => e < 256 ? x[e] : x[256 + (e >>> 7)], E = (e, t) => {
 	for (D(e, t - 257, 5), D(e, n - 1, 5), D(e, r - 4, 4), i = 0; i < r; i++) D(e, e.bl_tree[v[i] * 2 + 1], 3);
 	se(e, e.dyn_ltree, t - 1), se(e, e.dyn_dtree, n - 1);
 }, ue = (e) => {
-	let r = 0xf3ffc07f, i = 0;
-	for (; i <= 31; i++, r >>>= 1) if (r & 1 && e.dyn_ltree[i * 2] !== 0) return t;
-	if (e.dyn_ltree[18] !== 0 || e.dyn_ltree[20] !== 0 || e.dyn_ltree[26] !== 0) return n;
-	for (i = 32; i < a; i++) if (e.dyn_ltree[i * 2] !== 0) return n;
-	return t;
+	let t = 0xf3ffc07f, n = 0;
+	for (; n <= 31; n++, t >>>= 1) if (t & 1 && e.dyn_ltree[n * 2] !== 0) return dt;
+	if (e.dyn_ltree[18] !== 0 || e.dyn_ltree[20] !== 0 || e.dyn_ltree[26] !== 0) return en;
+	for (n = 32; n < a; n++) if (e.dyn_ltree[n * 2] !== 0) return en;
+	return dt;
 }, de = (e, t, n, r) => {
-	D(e, +!!r, 3), te(e), E(e, n), E(e, ~n), n && e.pending_buf.set(e.window.subarray(t, t + n), e.pending), e.pending += n;
-}, et = (t, n, i, a) => {
-	let o, s, c = 0;
-	t.level > 0 ? (t.strm.data_type === r && (t.strm.data_type = ue(t)), ae(t, t.l_desc), ae(t, t.d_desc), c = ce(t), o = t.opt_len + 3 + 7 >>> 3, ((s = t.static_len + 3 + 7 >>> 3) <= o || t.strategy === e) && (o = s)) : o = s = i + 5, i + 4 <= o && n !== -1 ? de(t, n, i, a) : t.strategy === e || s === o ? (D(t, 2 + +!!a, 3), ie(t, y, b)) : (D(t, 4 + +!!a, 3), le(t, t.l_desc.max_code + 1, t.d_desc.max_code + 1, c + 1), ie(t, t.dyn_ltree, t.dyn_dtree)), ee(t), a && te(t);
+	D(e, +!!r, 3), ne(e), E(e, n), E(e, ~n), n && e.pending_buf.set(e.window.subarray(t, t + n), e.pending), e.pending += n;
+}, et = (e, t, n, r) => {
+	let a, o, s = 0;
+	e.level > 0 ? (e.strm.data_type === tn && (e.strm.data_type = ue(e)), ae(e, e.l_desc), ae(e, e.d_desc), s = ce(e), a = e.opt_len + 3 + 7 >>> 3, ((o = e.static_len + 3 + 7 >>> 3) <= a || e.strategy === i) && (a = o)) : a = o = n + 5, n + 4 <= a && t !== -1 ? de(e, t, n, r) : e.strategy === i || o === a ? (D(e, 2 + +!!r, 3), ie(e, y, b)) : (D(e, 4 + +!!r, 3), le(e, e.l_desc.max_code + 1, e.d_desc.max_code + 1, s + 1), ie(e, e.dyn_ltree, e.dyn_dtree)), te(e), r && ne(e);
 }, M = (e, t, n) => (e.pending_buf[e.sym_buf + e.sym_next++] = t, e.pending_buf[e.sym_buf + e.sym_next++] = t >> 8, e.pending_buf[e.sym_buf + e.sym_next++] = n, t === 0 ? e.dyn_ltree[n * 2]++ : (e.matches++, t--, e.dyn_ltree[(S[n] + a + 1) * 2]++, e.dyn_dtree[T(t) * 2]++), e.sym_next === e.sym_end), N = (e, t, n, r) => {
 	let i = e & 65535, a = e >>> 16 & 65535, o = 0;
 	for (; n !== 0;) {
@@ -268,7 +268,7 @@ var T = (e) => e < 256 ? x[e] : x[256 + (e >>> 7)], E = (e, t) => {
 	"-4": "insufficient memory",
 	"-5": "buffer error",
 	"-6": "incompatible version"
-}, I = 3, nt = 258, L = 262, R = 1, rt = 2, it = 3, at = 4, ot = (e) => {
+}, I = 3, L = 258, R = 262, z = 1, nt = 2, rt = 3, it = 4, at = (e) => {
 	let t, n, r, i = e.w_size;
 	r = t = e.hash_size;
 	do
@@ -278,96 +278,96 @@ var T = (e) => e < 256 ? x[e] : x[256 + (e >>> 7)], E = (e, t) => {
 	do
 		n = e.prev[--r], e.prev[r] = n >= i ? n - i : 0;
 	while (--t);
-}, st = (e, t, n) => (t << e.hash_shift ^ n) & e.hash_mask, z = (e, t) => {
+}, ot = (e, t, n) => (t << e.hash_shift ^ n) & e.hash_mask, B = (e, t) => {
 	let n;
-	if (e.legacy_hash) n = e.ins_h = st(e, e.ins_h, e.window[t + I - 1]);
+	if (e.legacy_hash) n = e.ins_h = ot(e, e.ins_h, e.window[t + I - 1]);
 	else {
 		let r = e.window, i = r[t] | r[t + 1] << 8 | r[t + 2] << 16 | r[t + 3] << 24;
 		n = e.ins_h = Math.imul(i, 66521) + 66521 >>> 16 & e.hash_mask;
 	}
 	let r = e.prev[t & e.w_mask] = e.head[n];
 	return e.head[n] = t, r;
-}, ct = (e) => {
+}, st = (e) => {
 	let t = e.state, n = t.pending;
 	n > e.avail_out && (n = e.avail_out), n !== 0 && (e.output.set(t.pending_buf.subarray(t.pending_out, t.pending_out + n), e.next_out), e.next_out += n, t.pending_out += n, e.total_out += n, e.avail_out -= n, t.pending -= n, t.pending === 0 && (t.pending_out = 0));
-}, B = (e, t) => {
-	et(e, e.block_start >= 0 ? e.block_start : -1, e.strstart - e.block_start, t), e.block_start = e.strstart, ct(e.strm);
-}, lt = (e, t, n, r) => {
+}, V = (e, t) => {
+	et(e, e.block_start >= 0 ? e.block_start : -1, e.strstart - e.block_start, t), e.block_start = e.strstart, st(e.strm);
+}, ct = (e, t, n, r) => {
 	let i = e.avail_in;
 	return i > r && (i = r), i === 0 ? 0 : (e.avail_in -= i, t.set(e.input.subarray(e.next_in, e.next_in + i), n), e.state.wrap === 1 ? e.adler = N(e.adler, t, i, n) : e.state.wrap === 2 && (e.adler = P(e.adler, t, i, n)), e.next_in += i, e.total_in += i, i);
-}, ut = (e, t) => {
-	let n = e.max_chain_length, r = e.strstart, i, a, o = e.prev_length, s = e.nice_match, c = e.strstart > e.w_size - L ? e.strstart - (e.w_size - L) : 0, l = e.window, u = e.w_mask, d = e.prev, f = e.strstart + nt, p = l[r + o - 1], m = l[r + o];
+}, lt = (e, t) => {
+	let n = e.max_chain_length, r = e.strstart, i, a, o = e.prev_length, s = e.nice_match, c = e.strstart > e.w_size - R ? e.strstart - (e.w_size - R) : 0, l = e.window, u = e.w_mask, d = e.prev, f = e.strstart + L, p = l[r + o - 1], m = l[r + o];
 	e.prev_length >= e.good_match && (n >>= 2), s > e.lookahead && (s = e.lookahead);
 	do
 		if (i = t, l[i + o] === m && l[i + o - 1] === p && l[i] === l[r] && l[++i] === l[r + 1]) {
 			r += 2, i++;
 			do;
 			while (l[++r] === l[++i] && l[++r] === l[++i] && l[++r] === l[++i] && l[++r] === l[++i] && l[++r] === l[++i] && l[++r] === l[++i] && l[++r] === l[++i] && l[++r] === l[++i] && r < f);
-			if (a = nt - (f - r), r = f - nt, a > o) {
+			if (a = L - (f - r), r = f - L, a > o) {
 				if (e.match_start = t, o = a, a >= s) break;
 				p = l[r + o - 1], m = l[r + o];
 			}
 		}
 	while ((t = d[t & u]) > c && --n !== 0);
 	return o <= e.lookahead ? o : e.lookahead;
-}, dt = (e) => {
+}, ut = (e) => {
 	let t = e.w_size, n, r, i;
 	do {
-		if (r = e.window_size - e.lookahead - e.strstart, e.strstart >= t + (t - L) && (e.window.set(e.window.subarray(t, t + t - r), 0), e.match_start -= t, e.strstart -= t, e.block_start -= t, e.insert > e.strstart && (e.insert = e.strstart), ot(e), r += t), e.strm.avail_in === 0) break;
-		if (n = lt(e.strm, e.window, e.strstart + e.lookahead, r), e.lookahead += n, !e.legacy_hash) {
-			if (e.lookahead + e.insert > I) for (i = e.strstart - e.insert; e.insert && (z(e, i), i++, e.insert--, !(e.lookahead + e.insert <= I)););
-		} else if (e.lookahead + e.insert >= I) for (i = e.strstart - e.insert, e.ins_h = e.window[i], e.ins_h = st(e, e.ins_h, e.window[i + 1]); e.insert && (z(e, i), i++, e.insert--, !(e.lookahead + e.insert < I)););
-	} while (e.lookahead < L && e.strm.avail_in !== 0);
-}, en = (e, t) => {
+		if (r = e.window_size - e.lookahead - e.strstart, e.strstart >= t + (t - R) && (e.window.set(e.window.subarray(t, t + t - r), 0), e.match_start -= t, e.strstart -= t, e.block_start -= t, e.insert > e.strstart && (e.insert = e.strstart), at(e), r += t), e.strm.avail_in === 0) break;
+		if (n = ct(e.strm, e.window, e.strstart + e.lookahead, r), e.lookahead += n, !e.legacy_hash) {
+			if (e.lookahead + e.insert > I) for (i = e.strstart - e.insert; e.insert && (B(e, i), i++, e.insert--, !(e.lookahead + e.insert <= I)););
+		} else if (e.lookahead + e.insert >= I) for (i = e.strstart - e.insert, e.ins_h = e.window[i], e.ins_h = ot(e, e.ins_h, e.window[i + 1]); e.insert && (B(e, i), i++, e.insert--, !(e.lookahead + e.insert < I)););
+	} while (e.lookahead < R && e.strm.avail_in !== 0);
+}, t = (e, t) => {
 	let n = e.pending_buf_size - 5 > e.w_size ? e.w_size : e.pending_buf_size - 5, r, i, a, o = 0, s = e.strm.avail_in;
 	do {
 		if (r = 65535, a = e.bi_valid + 42 >> 3, e.strm.avail_out < a || (a = e.strm.avail_out - a, i = e.strstart - e.block_start, r > i + e.strm.avail_in && (r = i + e.strm.avail_in), r > a && (r = a), r < n && (r === 0 && t !== 4 || t === 0 || r !== i + e.strm.avail_in))) break;
-		o = +(t === 4 && r === i + e.strm.avail_in), de(e, 0, 0, o), e.pending_buf[e.pending - 4] = r, e.pending_buf[e.pending - 3] = r >> 8, e.pending_buf[e.pending - 2] = ~r, e.pending_buf[e.pending - 1] = ~r >> 8, ct(e.strm), i && (i > r && (i = r), e.strm.output.set(e.window.subarray(e.block_start, e.block_start + i), e.strm.next_out), e.strm.next_out += i, e.strm.avail_out -= i, e.strm.total_out += i, e.block_start += i, r -= i), r && (lt(e.strm, e.strm.output, e.strm.next_out, r), e.strm.next_out += r, e.strm.avail_out -= r, e.strm.total_out += r);
+		o = +(t === 4 && r === i + e.strm.avail_in), de(e, 0, 0, o), e.pending_buf[e.pending - 4] = r, e.pending_buf[e.pending - 3] = r >> 8, e.pending_buf[e.pending - 2] = ~r, e.pending_buf[e.pending - 1] = ~r >> 8, st(e.strm), i && (i > r && (i = r), e.strm.output.set(e.window.subarray(e.block_start, e.block_start + i), e.strm.next_out), e.strm.next_out += i, e.strm.avail_out -= i, e.strm.total_out += i, e.block_start += i, r -= i), r && (ct(e.strm, e.strm.output, e.strm.next_out, r), e.strm.next_out += r, e.strm.avail_out -= r, e.strm.total_out += r);
 	} while (o === 0);
-	return (s -= e.strm.avail_in) && (s >= e.w_size ? (e.matches = 2, e.window.set(e.strm.input.subarray(e.strm.next_in - e.w_size, e.strm.next_in), 0), e.strstart = e.w_size, e.insert = e.strstart) : (e.window_size - e.strstart <= s && (e.strstart -= e.w_size, e.window.set(e.window.subarray(e.w_size, e.w_size + e.strstart), 0), e.matches < 2 && e.matches++, e.insert > e.strstart && (e.insert = e.strstart)), e.window.set(e.strm.input.subarray(e.strm.next_in - s, e.strm.next_in), e.strstart), e.strstart += s, e.insert += s > e.w_size - e.insert ? e.w_size - e.insert : s), e.block_start = e.strstart), e.high_water < e.strstart && (e.high_water = e.strstart), o ? at : t !== 0 && t !== 4 && e.strm.avail_in === 0 && e.strstart === e.block_start ? rt : (a = e.window_size - e.strstart, e.strm.avail_in > a && e.block_start >= e.w_size && (e.block_start -= e.w_size, e.strstart -= e.w_size, e.window.set(e.window.subarray(e.w_size, e.w_size + e.strstart), 0), e.matches < 2 && e.matches++, a += e.w_size, e.insert > e.strstart && (e.insert = e.strstart)), a > e.strm.avail_in && (a = e.strm.avail_in), a && (lt(e.strm, e.window, e.strstart, a), e.strstart += a, e.insert += a > e.w_size - e.insert ? e.w_size - e.insert : a), e.high_water < e.strstart && (e.high_water = e.strstart), a = e.bi_valid + 42 >> 3, a = e.pending_buf_size - a > 65535 ? 65535 : e.pending_buf_size - a, n = a > e.w_size ? e.w_size : a, ((i = e.strstart - e.block_start) >= n || (i || t === 4) && t !== 0 && e.strm.avail_in === 0 && i <= a) && (r = i > a ? a : i, o = +(t === 4 && e.strm.avail_in === 0 && r === i), de(e, e.block_start, r, o), e.block_start += r, ct(e.strm)), o ? it : R);
-}, tn = (e, t) => {
+	return (s -= e.strm.avail_in) && (s >= e.w_size ? (e.matches = 2, e.window.set(e.strm.input.subarray(e.strm.next_in - e.w_size, e.strm.next_in), 0), e.strstart = e.w_size, e.insert = e.strstart) : (e.window_size - e.strstart <= s && (e.strstart -= e.w_size, e.window.set(e.window.subarray(e.w_size, e.w_size + e.strstart), 0), e.matches < 2 && e.matches++, e.insert > e.strstart && (e.insert = e.strstart)), e.window.set(e.strm.input.subarray(e.strm.next_in - s, e.strm.next_in), e.strstart), e.strstart += s, e.insert += s > e.w_size - e.insert ? e.w_size - e.insert : s), e.block_start = e.strstart), e.high_water < e.strstart && (e.high_water = e.strstart), o ? it : t !== 0 && t !== 4 && e.strm.avail_in === 0 && e.strstart === e.block_start ? nt : (a = e.window_size - e.strstart, e.strm.avail_in > a && e.block_start >= e.w_size && (e.block_start -= e.w_size, e.strstart -= e.w_size, e.window.set(e.window.subarray(e.w_size, e.w_size + e.strstart), 0), e.matches < 2 && e.matches++, a += e.w_size, e.insert > e.strstart && (e.insert = e.strstart)), a > e.strm.avail_in && (a = e.strm.avail_in), a && (ct(e.strm, e.window, e.strstart, a), e.strstart += a, e.insert += a > e.w_size - e.insert ? e.w_size - e.insert : a), e.high_water < e.strstart && (e.high_water = e.strstart), a = e.bi_valid + 42 >> 3, a = e.pending_buf_size - a > 65535 ? 65535 : e.pending_buf_size - a, n = a > e.w_size ? e.w_size : a, ((i = e.strstart - e.block_start) >= n || (i || t === 4) && t !== 0 && e.strm.avail_in === 0 && i <= a) && (r = i > a ? a : i, o = +(t === 4 && e.strm.avail_in === 0 && r === i), de(e, e.block_start, r, o), e.block_start += r, st(e.strm)), o ? rt : z);
+}, n = (e, t) => {
 	let n, r;
 	for (;;) {
-		if (e.lookahead < L) {
-			if (dt(e), e.lookahead < L && t === 0) return R;
+		if (e.lookahead < R) {
+			if (ut(e), e.lookahead < R && t === 0) return z;
 			if (e.lookahead === 0) break;
 		}
-		if (n = 0, e.lookahead >= I && (n = z(e, e.strstart)), n !== 0 && e.strstart - n <= e.w_size - L && (e.match_length = ut(e, n)), e.match_length >= I) {
+		if (n = 0, e.lookahead >= I && (n = B(e, e.strstart)), n !== 0 && e.strstart - n <= e.w_size - R && (e.match_length = lt(e, n)), e.match_length >= I) {
 			if (r = M(e, e.strstart - e.match_start, e.match_length - I), e.lookahead -= e.match_length, e.match_length <= e.max_lazy_match && e.lookahead >= I) {
 				e.match_length--;
 				do
-					e.strstart++, n = z(e, e.strstart);
+					e.strstart++, n = B(e, e.strstart);
 				while (--e.match_length !== 0);
 				e.strstart++;
-			} else e.strstart += e.match_length, e.match_length = 0, e.legacy_hash && (e.ins_h = e.window[e.strstart], e.ins_h = st(e, e.ins_h, e.window[e.strstart + 1]));
+			} else e.strstart += e.match_length, e.match_length = 0, e.legacy_hash && (e.ins_h = e.window[e.strstart], e.ins_h = ot(e, e.ins_h, e.window[e.strstart + 1]));
 		} else r = M(e, 0, e.window[e.strstart]), e.lookahead--, e.strstart++;
-		if (r && (B(e, !1), e.strm.avail_out === 0)) return R;
+		if (r && (V(e, !1), e.strm.avail_out === 0)) return z;
 	}
-	return e.insert = e.strstart < I - 1 ? e.strstart : I - 1, t === 4 ? (B(e, !0), e.strm.avail_out === 0 ? it : at) : e.sym_next && (B(e, !1), e.strm.avail_out === 0) ? R : rt;
-}, V = (e, t) => {
+	return e.insert = e.strstart < I - 1 ? e.strstart : I - 1, t === 4 ? (V(e, !0), e.strm.avail_out === 0 ? rt : it) : e.sym_next && (V(e, !1), e.strm.avail_out === 0) ? z : nt;
+}, r = (e, t) => {
 	let n, r, i;
 	for (;;) {
-		if (e.lookahead < L) {
-			if (dt(e), e.lookahead < L && t === 0) return R;
+		if (e.lookahead < R) {
+			if (ut(e), e.lookahead < R && t === 0) return z;
 			if (e.lookahead === 0) break;
 		}
-		if (n = 0, e.lookahead >= I && (n = z(e, e.strstart)), e.prev_length = e.match_length, e.prev_match = e.match_start, e.match_length = I - 1, n !== 0 && e.prev_length < e.max_lazy_match && e.strstart - n <= e.w_size - L && (e.match_length = ut(e, n), e.match_length <= 5 && (e.strategy === 1 || e.match_length === I && e.strstart - e.match_start > 4096) && (e.match_length = I - 1)), e.prev_length >= I && e.match_length <= e.prev_length) {
+		if (n = 0, e.lookahead >= I && (n = B(e, e.strstart)), e.prev_length = e.match_length, e.prev_match = e.match_start, e.match_length = I - 1, n !== 0 && e.prev_length < e.max_lazy_match && e.strstart - n <= e.w_size - R && (e.match_length = lt(e, n), e.match_length <= 5 && (e.strategy === 1 || e.match_length === I && e.strstart - e.match_start > 4096) && (e.match_length = I - 1)), e.prev_length >= I && e.match_length <= e.prev_length) {
 			i = e.strstart + e.lookahead - I, r = M(e, e.strstart - 1 - e.prev_match, e.prev_length - I), e.lookahead -= e.prev_length - 1, e.prev_length -= 2;
 			do
-				++e.strstart <= i && (n = z(e, e.strstart));
+				++e.strstart <= i && (n = B(e, e.strstart));
 			while (--e.prev_length !== 0);
-			if (e.match_available = 0, e.match_length = I - 1, e.strstart++, r && (B(e, !1), e.strm.avail_out === 0)) return R;
+			if (e.match_available = 0, e.match_length = I - 1, e.strstart++, r && (V(e, !1), e.strm.avail_out === 0)) return z;
 		} else if (e.match_available) {
-			if ((r = M(e, 0, e.window[e.strstart - 1])) && B(e, !1), e.strstart++, e.lookahead--, e.strm.avail_out === 0) return R;
+			if ((r = M(e, 0, e.window[e.strstart - 1])) && V(e, !1), e.strstart++, e.lookahead--, e.strm.avail_out === 0) return z;
 		} else e.match_available = 1, e.strstart++, e.lookahead--;
 	}
-	return e.match_available &&= (r = M(e, 0, e.window[e.strstart - 1]), 0), e.insert = e.strstart < I - 1 ? e.strstart : I - 1, t === 4 ? (B(e, !0), e.strm.avail_out === 0 ? it : at) : e.sym_next && (B(e, !1), e.strm.avail_out === 0) ? R : rt;
+	return e.match_available &&= (r = M(e, 0, e.window[e.strstart - 1]), 0), e.insert = e.strstart < I - 1 ? e.strstart : I - 1, t === 4 ? (V(e, !0), e.strm.avail_out === 0 ? rt : it) : e.sym_next && (V(e, !1), e.strm.avail_out === 0) ? z : nt;
 }, H = class {
 	constructor(e, t, n, r, i) {
 		this.good_length = e, this.max_lazy = t, this.nice_length = n, this.max_chain = r, this.func = i;
 	}
 };
-new H(0, 0, 0, 0, en), new H(4, 4, 8, 4, tn), new H(4, 5, 16, 8, tn), new H(4, 6, 32, 32, tn), new H(4, 4, 16, 16, V), new H(8, 16, 32, 32, V), new H(8, 16, 128, 128, V), new H(8, 32, 128, 256, V), new H(32, 128, 258, 1024, V), new H(32, 258, 258, 4096, V);
+new H(0, 0, 0, 0, t), new H(4, 4, 8, 4, n), new H(4, 5, 16, 8, n), new H(4, 6, 32, 32, n), new H(4, 4, 16, 16, r), new H(8, 16, 32, 32, r), new H(8, 16, 128, 128, r), new H(8, 32, 128, 256, r), new H(32, 128, 258, 1024, r), new H(32, 258, 258, 4096, r);
 var U = 16209, nn = 16191;
 function rn(e, t) {
 	let n, r, i, a, o, s, c, l, u, d, f, p, m, h, g, _, v, y, b, x, S, C, w, T, E = e.state;
@@ -579,7 +579,7 @@ var W = 15, an = 852, on = 592, sn = 0, cn = 1, ln = 2, un = new Uint16Array([
 	64,
 	64
 ]), G = (e, t, n, r, i, a, o, s) => {
-	let c = s.bits, l = 0, u = 0, d = 0, f = 0, p = 0, m = 0, h = 0, g = 0, _ = 0, v = 0, y, b, x, S, C, w = null, T, E = /* @__PURE__ */ new Uint16Array(16), D = /* @__PURE__ */ new Uint16Array(16), O = null, k, A, j;
+	let c = s.bits, l = 0, u = 0, d = 0, f = 0, p = 0, m = 0, h = 0, g = 0, _ = 0, v = 0, y, b, x, S, C, w = null, T, E = /* @__PURE__ */ new Uint16Array(16), D = /* @__PURE__ */ new Uint16Array(16), O = null, ee, k, A;
 	for (l = 0; l <= W; l++) E[l] = 0;
 	for (u = 0; u < r; u++) E[t[n + u]]++;
 	for (p = c, f = W; f >= 1 && E[f] === 0; f--);
@@ -591,9 +591,9 @@ var W = 15, an = 852, on = 592, sn = 0, cn = 1, ln = 2, un = new Uint16Array([
 	for (u = 0; u < r; u++) t[n + u] !== 0 && (o[D[t[n + u]]++] = u);
 	if (e === sn ? (w = O = o, T = 20) : e === cn ? (w = un, O = dn, T = 257) : (w = er, O = tr, T = 0), u = v = 0, l = d, C = a, m = p, h = 0, x = -1, _ = 1 << p, S = _ - 1, e === cn && _ > an || e === ln && _ > on) return 1;
 	for (;;) {
-		k = l - h, o[u] + 1 < T ? (A = 0, j = o[u]) : o[u] >= T ? (A = O[o[u] - T], j = w[o[u] - T]) : (A = 96, j = 0), y = 1 << l - h, d = b = 1 << m;
+		ee = l - h, o[u] + 1 < T ? (k = 0, A = o[u]) : o[u] >= T ? (k = O[o[u] - T], A = w[o[u] - T]) : (k = 96, A = 0), y = 1 << l - h, d = b = 1 << m;
 		do
-			b -= y, i[C + (v >> h) + b] = k << 24 | A << 16 | j;
+			b -= y, i[C + (v >> h) + b] = ee << 24 | k << 16 | A;
 		while (b !== 0);
 		for (y = 1 << l - 1; v & y;) y >>= 1;
 		if (y === 0 ? v = 0 : (v &= y - 1, v += y), u++, --E[l] === 0) {
@@ -603,7 +603,7 @@ var W = 15, an = 852, on = 592, sn = 0, cn = 1, ln = 2, un = new Uint16Array([
 		if (l > p && (v & S) !== x) {
 			for (h === 0 && (h = p), C += d, m = l - h, g = 1 << m; m + h < f && !((g -= E[m + h]) <= 0);) m++, g <<= 1;
 			if (_ += 1 << m, e === cn && _ > an || e === ln && _ > on) return 1;
-			x = v & S, i[x] = p << 24 | m << 16 | C - a;
+			i[x = v & S] = p << 24 | m << 16 | C - a;
 		}
 	}
 	return v !== 0 && (i[C + v] = l - h << 24 | 4194304), s.bits = p, 0;
@@ -1114,7 +1114,9 @@ function os(e, t = {}) {
 		raw: !0
 	});
 }
-var $ = function({ polynomial: e, numTables: t }) {
+var $ = (
+// node_modules/@foxglove/crc/dist/esm/src/index.js
+function({ polynomial: e, numTables: t }) {
 	let n = new Uint32Array(256 * t);
 	for (let t = 0; t < 256; t++) {
 		let r = t;
@@ -1125,29 +1127,12 @@ var $ = function({ polynomial: e, numTables: t }) {
 		n[e] = n[t & 255] ^ t >>> 8;
 	}
 	return n;
-}({
+})({
 	polynomial: 0xedb88320,
 	numTables: 8
-});
-function ss(e, t) {
-	let n = t.byteLength, r = new DataView(t.buffer, t.byteOffset, n), i = e, a = 0, o = -r.byteOffset & 3;
-	for (; a < o && a < n; a++) i = $[(i ^ r.getUint8(a)) & 255] ^ i >>> 8;
-	if (a === n) return i;
-	a = o;
-	let s = n - a;
-	for (; s >= 8; a += 8, s -= 8) {
-		i ^= r.getUint32(a, !0);
-		let e = r.getUint32(a + 4, !0);
-		i = $[e >>> 24 & 255] ^ $[256 + (e >>> 16 & 255)] ^ $[512 + (e >>> 8 & 255)] ^ $[768 + (e >>> 0 & 255)] ^ $[1024 + (i >>> 24 & 255)] ^ $[1280 + (i >>> 16 & 255)] ^ $[1536 + (i >>> 8 & 255)] ^ $[1792 + (i >>> 0 & 255)];
-	}
-	for (let e = a; e < n; e++) i = $[(i ^ r.getUint8(e)) & 255] ^ i >>> 8;
-	return i;
-}
-function cs(e) {
-	return (ss(-1, e) ^ -1) >>> 0;
-}
+}), 
 // lib/mime-types.ts
-var ls = {
+ss = {
 	".3g2": "video/3gpp2",
 	".3gp": "video/3gpp",
 	".7z": "application/x-7z-compressed",
@@ -1230,7 +1215,9 @@ var ls = {
 	".xml": "application/xml",
 	".xul": "application/vnd.mozilla.xul+xml",
 	".zip": "application/zip"
-}, us = class {
+}, 
+// lib/remote-zip.ts
+cs = class {
 	url;
 	options;
 	zipSize = 0;
@@ -1334,7 +1321,7 @@ var ls = {
 			if ((f += c) + u > l) break;
 			let g = s.subarray(f, f + u);
 			f += u, f += p;
-			let _ = new ds(h, n, m, t, i, a, r);
+			let _ = new ls(h, n, m, t, i, a, r);
 			_.parseExtra(g), d.push(_);
 		}
 		return d;
@@ -1416,7 +1403,7 @@ var ls = {
 		let n = await this.getFile(e);
 		if (!t) {
 			let n = "." + (e.split(".").pop() || "").toLowerCase();
-			n in ls && (t = ls[n]);
+			n in ss && (t = ss[n]);
 		}
 		return new Blob([n], { type: t || "application/octet-stream" });
 	}
@@ -1425,9 +1412,24 @@ var ls = {
 		return URL.createObjectURL(n);
 	}
 	calculateCRC32(e) {
-		return cs(e) >>> 0;
+		return function(e) {
+			return (function(e, t) {
+				let n = t.byteLength, r = new DataView(t.buffer, t.byteOffset, n), i = e, a = 0, o = -r.byteOffset & 3;
+				for (; a < o && a < n; a++) i = $[(i ^ r.getUint8(a)) & 255] ^ i >>> 8;
+				if (a === n) return i;
+				a = o;
+				let s = n - a;
+				for (; s >= 8; a += 8, s -= 8) {
+					i ^= r.getUint32(a, !0);
+					let e = r.getUint32(a + 4, !0);
+					i = $[e >>> 24 & 255] ^ $[256 + (e >>> 16 & 255)] ^ $[512 + (e >>> 8 & 255)] ^ $[768 + (e >>> 0 & 255)] ^ $[1024 + (i >>> 24 & 255)] ^ $[1280 + (i >>> 16 & 255)] ^ $[1536 + (i >>> 8 & 255)] ^ $[1792 + (i >>> 0 & 255)];
+				}
+				for (let e = a; e < n; e++) i = $[(i ^ r.getUint8(e)) & 255] ^ i >>> 8;
+				return i;
+			}(-1, e) ^ -1) >>> 0;
+		}(e) >>> 0;
 	}
-}, ds = class {
+}, ls = class {
 	filename;
 	dateTime;
 	headerOffset;
@@ -1463,13 +1465,15 @@ var ls = {
 			isDirectory: this.filename.endsWith("/")
 		};
 	}
-}, ec = document.querySelector("#output");
+}, 
+// src/main.ts
+us = document.querySelector("#output");
 document.querySelector("#load-zip-listing").addEventListener("click", () => {
 	let e = document.querySelector("#link-to-zip").value;
-	ec.textContent = e ? "Loading ZIP listing..." : "Please enter a valid ZIP URL";
-	let t = new us(e);
+	us.textContent = e ? "Loading ZIP listing..." : "Please enter a valid ZIP URL";
+	let t = new cs(e);
 	t.getFileList().then((e) => {
-		ec.innerHTML = "<ul>" + e.map((e) => `<li>${e} <button class="download-button" type="button" data-file="${e}">Download</button></li>`).join("\n") + "</ul>", document.querySelectorAll(".download-button").forEach((e) => {
+		us.innerHTML = "<ul>" + e.map((e) => `<li>${e} <button class="download-button" type="button" data-file="${e}">Download</button></li>`).join("\n") + "</ul>", document.querySelectorAll(".download-button").forEach((e) => {
 			e.addEventListener("click", async (e) => {
 				let n = e.target.getAttribute("data-file"), r = await t.getFileAsObjectURL(n), i = document.createElement("a");
 				i.href = r, i.download = n.split("/").pop() || n, i.click(), setTimeout(() => {
